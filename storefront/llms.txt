@@ -1,0 +1,21 @@
+# 가락한상 / GARAKMALL
+
+> 가락시장 관련 정보, 상품 소개, 지도 및 상인 이야기를 탐색하는 공개 웹사이트입니다. 이 안내는 사이트에서 확인할 수 있는 공개 콘텐츠의 범위만 설명하며, 매장·상품·가격·재고·쿠폰의 실시간 유효성을 보증하지 않습니다.
+
+## 대표 공개 주소
+- https://garakmall.lexid.site/ — 가락한상 홈페이지
+- https://garakmall.lexid.site/market-guide.html — 시장 정보·지도·쿠폰 이용 안내
+- https://garakmall.lexid.site/map.html — 가락시장 지도 안내
+- https://garakmall.lexid.site/market-map.html — 시장 탐험 지도
+- https://garakmall.lexid.site/community/merchants.html — 상인 홍보 게시판
+- https://garakmall.lexid.site/coupons.html — 쿠폰 안내 화면
+
+## 콘텐츠 해석
+- 상품 소개, 가격, 매장 및 쿠폰은 게시 시점·참여 주체에 따라 달라질 수 있습니다. 실제 구매, 예약, 재고, 사용 조건은 해당 판매자 및 최신 공식 안내에서 직접 확인해야 합니다.
+- 본 파일은 사업자, 판매, 결제, 배송, 매장 운영 또는 제휴 사실에 대한 별도 검증 자료가 아닙니다.
+- `garakhansang.lexid.site`와 `garakmall.lexid.site`는 동일 웹 프로젝트에 연결된 주소입니다. 이 파일에서는 `garakmall.lexid.site`를 대표 공개 주소로 안내합니다.
+- 관리자, 인증, API, 비공개 페이지는 공개 안내 대상이 아니며 기존 접근제어 및 robots 정책을 따릅니다.
+
+## 크롤링 정책 및 사이트맵
+- https://garakmall.lexid.site/robots.txt
+- https://garakmall.lexid.site/sitemap.xml
