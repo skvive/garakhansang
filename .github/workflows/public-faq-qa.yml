@@ -1,0 +1,40 @@
+name: Garakmall public FAQ QA
+on:
+  push:
+    branches: [geo/a-garakmall-public-faq-20261227]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/check-public-faq.mjs
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Verify public FAQ navigation
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory storefront > /tmp/garak-qa.log 2>&1 &
+          node --input-type=module <<'NODE'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch();
+          try {
+            for(const width of [1366,390]){
+              const page=await browser.newPage({viewport:{width,height:850}});
+              await page.goto('http://127.0.0.1:8080/market-guide.html');
+              assert.equal(await page.locator('.garak-geo-faq').count(),12);
+              await page.locator('#garak-faq-3 summary').click();
+              assert.equal(await page.locator('#garak-faq-3').getAttribute('open'),'');
+              assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+              await page.goto('http://127.0.0.1:8080/coupons.html');
+              assert.equal(await page.locator('.public-faq h3').count(),1);
+              await page.close();
+              console.log('PASS viewport',width);
+            }
+          }finally{await browser.close()}
+          NODE
